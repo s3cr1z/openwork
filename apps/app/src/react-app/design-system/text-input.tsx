@@ -2,30 +2,55 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 
 export type TextInputProps = InputHTMLAttributes<HTMLInputElement> & {
+  /** Uppercase eyebrow label rendered above the input */
   label?: string;
+  /** Small muted hint below the input — hidden when error is set */
   hint?: string;
+  /** Error message — replaces hint, colours border red */
+  error?: string;
 };
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
-  function TextInput({ label, hint, className, ...rest }, ref) {
+  function TextInput({ label, hint, error, className, id, ...rest }, ref) {
+    const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+
     return (
-      <label className="block">
+      <div className="flex flex-col gap-1">
         {label ? (
-          <div className="mb-1 text-xs font-medium text-dls-secondary">
+          <label
+            htmlFor={inputId}
+            className="text-[11px] font-medium uppercase tracking-wide text-[var(--ow-text-faint)]"
+          >
             {label}
-          </div>
+          </label>
         ) : null}
+
         <input
           ref={ref}
-          className={`w-full rounded-lg bg-dls-surface px-3 py-2 text-sm text-dls-text placeholder:text-dls-secondary border border-dls-border shadow-sm focus:outline-none focus:ring-2 focus:ring-[rgba(var(--dls-accent-rgb),0.2)] ${
-            className ?? ""
-          }`.trim()}
+          id={inputId}
+          className={[
+            "w-full rounded-xl bg-[var(--ow-surface)] px-3 py-2 text-sm",
+            "text-[var(--ow-text)] placeholder:text-[var(--ow-text-faint)]",
+            "border shadow-[var(--ow-shadow-sm)]",
+            "focus:outline-none focus-visible:ring-2",
+            "transition-[border-color,box-shadow] duration-[var(--ow-duration-base)]",
+            "disabled:cursor-not-allowed disabled:opacity-60",
+            error
+              ? "border-red-300 focus-visible:ring-red-200/60"
+              : "border-[var(--ow-border)] focus-visible:ring-[rgba(var(--ow-accent-rgb),0.16)]",
+            className,
+          ]
+            .filter(Boolean)
+            .join(" ")}
           {...rest}
         />
-        {hint ? (
-          <div className="mt-1 text-xs text-dls-secondary">{hint}</div>
+
+        {(error ?? hint) ? (
+          <p className={`text-[11px] leading-5 ${error ? "text-red-600" : "text-[var(--ow-text-faint)]"}`}>
+            {error ?? hint}
+          </p>
         ) : null}
-      </label>
+      </div>
     );
   },
 );

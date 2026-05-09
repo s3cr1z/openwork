@@ -1,0 +1,73 @@
+/**
+ * OpenWork Design Tokens — canonical --ow-* namespace
+ *
+ * All --dls-* variables below are backward-compat aliases pointing to --ow-*.
+ * New code must use --ow-* only. --dls-* will be removed in a future cleanup.
+ */
+:root {
+  /* ── Surfaces ──────────────────────────────────────────────────────── */
+  --ow-bg:               #f6f9fc;
+  --ow-surface:          #ffffff;
+  --ow-surface-soft:     #f8f9fb;
+  --ow-surface-sunken:   #f1f4f8;
+  --ow-hover:            #f3f5f8;
+
+  /* ── Borders / Dividers ───────────────────────────────────────────── */
+  --ow-border:           #e5e7eb;
+  --ow-border-strong:    #d1d5db;
+  --ow-divider:          #eff1f4;
+
+  /* ── Text ─────────────────────────────────────────────────────────── */
+  --ow-text:             #011627;
+  --ow-text-muted:       #6b7280;
+  --ow-text-faint:       #9ca3af;
+  --ow-text-inverse:     #ffffff;
+
+  /* ── Accent ───────────────────────────────────────────────────────── */
+  --ow-accent:           #011627;
+  --ow-accent-hover:     #0f2744;
+  --ow-accent-active:    #1a3a5c;
+  --ow-accent-rgb:       1, 22, 39;
+
+  /* ── Semantic ─────────────────────────────────────────────────────── */
+  --ow-success:          #16a34a;
+  --ow-success-bg:       #f0fdf4;
+  --ow-warning:          #d97706;
+  --ow-warning-bg:       #fffbeb;
+  --ow-error:            #dc2626;
+  --ow-error-bg:         #fef2f2;
+
+  /* ── Shadows ──────────────────────────────────────────────────────── */
+  --ow-shadow-sm:        0 1px 2px rgba(1,22,39,0.05);
+  --ow-shadow-md:        0 4px 12px rgba(1,22,39,0.07);
+  --ow-shadow-lg:        0 12px 32px rgba(1,22,39,0.10);
+  --ow-shell-shadow:     0 2px 8px rgba(1,22,39,0.06), 0 16px 40px rgba(1,22,39,0.09);
+
+  /* ── Radius ───────────────────────────────────────────────────────── */
+  --ow-radius-sm:        0.375rem;
+  --ow-radius-md:        0.625rem;
+  --ow-radius-lg:        1rem;
+  --ow-radius-xl:        1.25rem;
+  --ow-radius-2xl:       1.5rem;
+  --ow-radius-full:      9999px;
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+  --ow-duration-fast:    120ms;
+  --ow-duration-base:    180ms;
+  --ow-duration-slow:    300ms;
+  --ow-ease:             cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ════════════════════════════════════════════════════════════════════
+     BACKWARD-COMPAT ALIASES — deprecated, point to --ow-*
+     ════════════════════════════════════════════════════════════════════ */
+  --dls-bg:              var(--ow-bg);
+  --dls-surface:         var(--ow-surface);
+  --dls-hover:           var(--ow-hover);
+  --dls-border:          var(--ow-border);
+  --dls-text:            var(--ow-text);
+  --dls-secondary:       var(--ow-text-muted);
+  --dls-accent:          var(--ow-accent);
+  --dls-accent-hover:    var(--ow-accent-hover);
+  --dls-accent-rgb:      var(--ow-accent-rgb);
+  --dls-shell-shadow:    var(--ow-shell-shadow);
+}
